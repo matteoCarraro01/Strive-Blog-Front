@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import SingleBook from './SingleMovie';
+import SingleMovie from './SingleMovie';
 import CommentArea from "./CommentArea";
 import { Container, Row, Col } from 'react-bootstrap';
 
@@ -17,19 +17,26 @@ function AllTheMovies() {
             .catch(err => console.log(err))
     }, [])
 
+
+    function setSelectedMovie() {
+
+    }
+
     return (
-        <>
-            {movies.map(movie => (
-                <SingleBook key={movie._id} book={movie} setSelectedBook={setMovies} />
-            ))}
-
-
-
-
-
-
-        </>
+        <Container className="movies-container">
+            <Row>
+                {movies.map(movie => (
+                    <Col key={movie._id} xs={12} sm={6} md={4} lg={3}>
+                        <SingleMovie
+                            movie={movie}
+                            setSelectedMovie={setSelectedMovie}
+                        />
+                    </Col>
+                ))}
+            </Row>
+        </Container>
     )
+
 
 }
 

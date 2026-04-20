@@ -4,13 +4,13 @@ import AddComment from "./AddComment";
 import React from "react";
 
 
-function CommentArea({ book }) {
+function CommentArea({ movie }) {
     const [comments, setComments] = useState([])
 
     const fetchComments = async () => {
         try {
             const response = await fetch(
-                `https://striveschool-api.herokuapp.com/api/books/${book.asin}/comments/`,
+                `https://striveschool-api.herokuapp.com/api/movies/${movie.asin}/comments/`,
                 {
                     headers: {
                         Authorization:
@@ -26,7 +26,7 @@ function CommentArea({ book }) {
     }
 
 
-    useEffect(() => { fetchComments() }, [book]);
+    useEffect(() => { fetchComments() }, [movie]);
 
 
 
@@ -35,7 +35,7 @@ function CommentArea({ book }) {
             <h6 className="comment-title">Commenti</h6>
 
             <div className="comment-add">
-                <AddComment asin={book.asin} fetchComments={fetchComments} />
+                <AddComment asin={movie.asin} fetchComments={fetchComments} />
             </div>
 
             <div className="comment-list">

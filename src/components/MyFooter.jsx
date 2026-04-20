@@ -5,7 +5,7 @@ function MyFooter() {
         <footer className="bg-dark text-light mt-5 py-4">
             <Container className="text-center">
 
-                <p>EpicBook © 2026</p>
+                <p>EpicMovie © 2026</p>
 
                 <div className="d-flex justify-content-center gap-4 fs-4">
 

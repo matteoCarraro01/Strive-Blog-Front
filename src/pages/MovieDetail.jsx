@@ -1,23 +1,22 @@
 import { useEffect, useState } from 'react'
-
 import { useParams } from 'react-router'
 import CommentArea from '../components/CommentArea'
 import Button from 'react-bootstrap/Button'
 import Card from 'react-bootstrap/Card'
 import { Container, Row, Col } from 'react-bootstrap'
 
-function BookDetail() {
+function MovieDetail() {
 
     const { asin } = useParams()
-    const [book, setBook] = useState()
+    const [movie, setMovie] = useState()
 
     useEffect(() => {
-        const selectedBook = books.find((book) => asin == book.asin)
-        setBook(selectedBook)
+        const selectedMovie = movies.find((movie) => asin == movie.asin)
+        setMovie(selectedMovie)
     }, [asin])
 
-    if (!book) {
-        return <h2 className='text-center mt-5'>Libro non trovato</h2>
+    if (!movie) {
+        return <h2 className='text-center mt-5'>Film non trovato</h2>
     }
 
     return (
@@ -33,18 +32,18 @@ function BookDetail() {
                         <Row className="g-0">
 
                             <Col md={4}>
-                                <Card.Img src={book.img} />
+                                <Card.Img src={movie.img} />
                             </Col>
 
                             <Col md={8}>
                                 <Card.Body>
 
                                     <Card.Title>
-                                        {book.title}
+                                        {movie.title}
                                     </Card.Title>
 
                                     <Card.Text className="text-primary fs-5">
-                                        € {book.price}
+                                        € {movie.price}
                                     </Card.Text>
 
                                     <Button variant="primary">
@@ -71,7 +70,7 @@ function BookDetail() {
                                 Recensioni
                             </Card.Title>
 
-                            <CommentArea asin={book.asin} />
+                            <CommentArea asin={movie.asin} />
 
                         </Card.Body>
 
@@ -86,4 +85,4 @@ function BookDetail() {
     )
 }
 
-export default BookDetail
+export default MovieDetail

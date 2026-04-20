@@ -2,53 +2,53 @@
 import { Col, Button, Card } from 'react-bootstrap';
 import { Link } from 'react-router';
 
-function SingleBook({ book, setSelectedBook, selectedBook }) {
+function SingleMovie({ movie, setSelectedMovie, selectedMovie }) {
 
     return (
-        <Col sm={6} md={4} lg={3} className="mb-4">
 
-            <Card
-                className={`book-card h-100 ${selectedBook?.asin === book.asin ? "border border-danger border-3" : ""}`}
-                data-testid='bookCard' onClick={() => setSelectedBook(book)}
-                style={{ cursor: "pointer" }}
-            >
 
-                {/* <Link to={`/${book.asin}`}>
+        <Card
+            className={`movie-card h-100 ${selectedMovie?.asin === movie.asin ? "border border-danger border-3" : ""}`}
+            data-testid='movieCard' onClick={() => setSelectedMovie(movie)}
+            style={{ cursor: "pointer" }}
+        >
+
+            {/* <Link to={`/${movie.asin}`}>
                     <Card.Img
                         variant="top"
-                        src={book.img}
+                        src={movie.img}
                     />
                 </Link> */}
-                <Card.Img
-                    variant="top"
-                    src={book.cover}
-                />
+            <Card.Img
+                variant="top"
+                src={movie.cover}
+            />
 
-                <Card.Body className="d-flex flex-column">
+            <Card.Body className="d-flex flex-column">
 
-                    <Card.Title className="book-title">
-                        {book.title}
-                    </Card.Title>
+                <Card.Title className="movie-title">
+                    {movie.title}
+                </Card.Title>
 
-                    <Card.Text className="book-price">
-                        € {book.price}
-                    </Card.Text>
+                <Card.Text className="movie-price">
+                    {movie.price}
+                </Card.Text>
 
-                    <Button
-                        as={Link}
-                        to={`/${book.asin}`}
-                        variant="primary"
-                        className="mt-auto"
-                    >
-                        Acquista
-                    </Button>
+                <Button
+                    as={Link}
+                    to={`/${movie._id}`}
+                    variant="primary"
+                    className="mt-auto"
+                >
+                    Guarda
+                </Button>
 
-                </Card.Body>
+            </Card.Body>
 
-            </Card>
+        </Card>
 
-        </Col>
+
     )
 }
 
-export default SingleBook;
+export default SingleMovie;

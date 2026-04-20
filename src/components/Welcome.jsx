@@ -1,16 +1,15 @@
 import { Container } from "react-bootstrap"
-
+import { Link } from "react-router-dom"
 function Welcome() {
     return (
-        <div className="bg-dark text-light py-5 border-bottom border-danger">
-            <Container>
-                <h1 className="fw-bold">EpicBook</h1>
-
-                <p className="text-secondary">
-                    Esplora i migliori romanzi horror e scopri nuove storie da brivido.
+        <div className="hero">
+            <div className="hero-overlay">
+                <h1 className="hero-title">EpicMovie</h1>
+                <p className="hero-subtitle">
+                    Esplora i migliori film e scopri nuove storie imperdibili.
                 </p>
-
-            </Container>
+                <Link to="/home"><button className="hero-btn">Scopri ora</button></Link>
+            </div>
         </div>
     )
 }
